@@ -69,7 +69,7 @@ Reports from a previous invocation are removed before a new failed or skipped ru
 
 - Kotlin Toolchain **0.13.0**, tested with Kotlin **2.4.20** and JDK **25**.
 - Kotest **6.2.6**, KSP **2.3.13**, Playwright **1.64.0**.
-- Test-runtime overrides for coroutines **1.11.0** and kotlinx-io **0.9.1**, verified with
+- Test-runtime overrides for coroutines **1.11.0** and kotlinx-io **0.9.2**, verified with
   the Native/Wasm tests. The template keeps these and the Kotest processor/runtime aligned.
 - Kotlin's compiler version remains a consumer setting; the plugin does not override it.
 - KTC 0.13 has no JS test task. Its built-in Wasm browser runner attaches completion tracking
