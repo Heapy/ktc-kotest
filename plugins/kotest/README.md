@@ -6,6 +6,6 @@ It configures test dependencies, KSP discovery, JVM's JUnit runner and the `kote
 Use `./kotlin test --platform <jvm-or-native-target>` for JVM/Native, and
 `./kotlin check kotestJs kotestWasm` for JS/Wasm-JS in Node 24+ and Chromium. Web targets
 absent from a module are skipped. Optional settings are `browser`, `nodeExecutable`, and
-`timeoutSeconds`. Install Chromium with `npx --yes playwright@1.61.0 install chromium`.
+`timeoutSeconds`. Install Chromium with `npx --yes playwright@1.64.0 install chromium`.
 
 See https://github.com/Heapy/ktc-kotest for configuration, pinned versions, limits and CI.

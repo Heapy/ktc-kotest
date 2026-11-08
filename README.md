@@ -28,9 +28,9 @@ For immutable installation, use `--commit <full-SHA>` instead of `--branch main`
 Node.js **24+** must be on PATH. Install the matching Chromium runtime once:
 
 ```sh
-npx --yes playwright@1.61.0 install chromium
+npx --yes playwright@1.64.0 install chromium
 # Linux hosts may also need system dependencies:
-npx --yes playwright@1.61.0 install --with-deps chromium
+npx --yes playwright@1.64.0 install --with-deps chromium
 ```
 
 The plugin does not download browsers automatically.
@@ -68,7 +68,7 @@ Reports from a previous invocation are removed before a new failed or skipped ru
 ## Versions and boundaries
 
 - Kotlin Toolchain **0.13.0**, tested with Kotlin **2.4.20** and JDK **25**.
-- Kotest **6.2.5**, KSP **2.3.12**, Playwright **1.61.0**.
+- Kotest **6.2.6**, KSP **2.3.13**, Playwright **1.64.0**.
 - Test-runtime overrides for coroutines **1.11.0** and kotlinx-io **0.9.1**, verified with
   the Native/Wasm tests. The template keeps these and the Kotest processor/runtime aligned.
 - Kotlin's compiler version remains a consumer setting; the plugin does not override it.
