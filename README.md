@@ -1,6 +1,6 @@
 # ktc-kotest
 
-Kotest integration for **Kotlin Toolchain 0.13.0**. One module template configures Kotest
+Kotest integration for **Kotlin Toolchain 0.14.1**. One module template configures Kotest
 for JVM, Native, JS and Wasm-JS. JVM and Native use the toolchain's test runners; JS and
 Wasm-JS run in Node.js and Chromium with JUnit XML reports.
 
@@ -67,17 +67,17 @@ Reports from a previous invocation are removed before a new failed or skipped ru
 
 ## Versions and boundaries
 
-- Kotlin Toolchain **0.13.0**, tested with Kotlin **2.4.20** and JDK **25**.
+- Kotlin Toolchain **0.14.1**, tested with Kotlin **2.4.20** and JDK **25**.
 - Kotest **6.2.6**, KSP **2.3.13**, Playwright **1.64.0**.
 - Test-runtime overrides for coroutines **1.11.0** and kotlinx-io **0.9.2**, verified with
   the Native/Wasm tests. The template keeps these and the Kotest processor/runtime aligned.
 - Kotlin's compiler version remains a consumer setting; the plugin does not override it.
-- KTC 0.13 has no JS test task. Its built-in Wasm browser runner attaches completion tracking
+- KTC 0.14.1 has no JS test task. Its built-in Wasm browser runner attaches completion tracking
   after importing the bundle; Kotest can start before that tracking is active. This adapter
   attaches listeners before dynamic import.
 - The adapter invokes main-project link tasks in isolated build directories. Task names,
   artifact paths and the effective-settings output used for target discovery are pinned to
-  KTC 0.13 and must be revalidated when upgrading.
+  KTC 0.14.1 and must be revalidated when upgrading.
 - JVM/Native execution uses the standard KTC test command. Android variants and Wasm-WASI
   are not covered by this adapter. External npm imports require separate installation and
   resolution; the included example and the kotaml trial require none.
