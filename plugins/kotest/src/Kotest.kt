@@ -175,7 +175,7 @@ private fun runProcess(
 internal fun declaresWebTarget(effectiveSettings: String, platform: String): Boolean {
     val groups = Regex("^settings@([A-Za-z0-9+]+):\\s*$", RegexOption.MULTILINE)
         .findAll(effectiveSettings).map { it.groupValues[1] }.toList()
-    check(groups.isNotEmpty()) { "Cannot discover targets from KTC 0.13 show settings output" }
+    check(groups.isNotEmpty()) { "Cannot discover targets from KTC 0.14.1 show settings output" }
     return groups.any { platform in it.split('+') }
 }
 
@@ -208,11 +208,11 @@ fun runWebTests(
     val buildLog = outputDir.resolve("compile.log")
     val status = runProcess(wrapper + listOf("task", ":$moduleName:$task", "--build-dir", buildDir.toString()), projectDir, buildLog, settings.timeoutSeconds)
     check(status == 0) { "KTC test linking failed:\n" + buildLog.readLines().takeLast(50).joinToString("\n") }
-    // KTC 0.13's JS linker produces per-file ES modules. Wasm emits a single
+    // KTC 0.14.1's JS linker produces per-file ES modules. Wasm emits a single
     // module with its .wasm and import-object siblings in the same directory.
     val variant = if (platform == "js") "release" else "debug"
     val entry = buildDir.resolve("artifacts/CompiledWebArtifact/${moduleName}${platform}Test$variant/kotlin-output/${moduleName}_test.mjs")
-    check(entry.isRegularFile()) { "KTC 0.13 test entry point is missing: $entry" }
+    check(entry.isRegularFile()) { "KTC 0.14.1 test entry point is missing: $entry" }
     val log = outputDir.resolve("test.log")
     val exitCode = runProcess(listOf(settings.nodeExecutable, "--unhandled-rejections=strict", entry.toString()), projectDir, log, settings.timeoutSeconds)
     val results = parseResults(log.readLines())
