@@ -10,7 +10,7 @@ import kotlin.io.path.isRegularFile
 import kotlin.io.path.writeText
 
 // Register the console listener before importing the test module. A static import
-// starts Kotest before KTC 0.14.1's browser loader installs its completion tracking.
+// starts Kotest before KTC 0.15.0's browser loader installs its completion tracking.
 internal fun runBrowser(entry: Path, log: Path, expected: List<TestResult>, timeoutSeconds: Int): List<TestResult> {
     val root = entry.parent.toRealPath()
     val server = HttpServer.create(InetSocketAddress("127.0.0.1", 0), 0)

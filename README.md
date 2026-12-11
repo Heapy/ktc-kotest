@@ -1,15 +1,15 @@
 # ktc-kotest
 
-Kotest integration for **Kotlin Toolchain 0.14.1**. One module template configures Kotest
+Kotest integration for **Kotlin Toolchain 0.15.0**. One module template configures Kotest
 for JVM, Native, JS and Wasm-JS. JVM and Native use the toolchain's test runners; JS and
 Wasm-JS run in Node.js and Chromium with JUnit XML reports.
 
 ## Install
 
-From your consumer project:
+Use ktc-plugins 0.4.0 or newer from your consumer project.
 
 ```sh
-./ktc-plugins add Heapy/ktc-kotest --branch main
+./ktc-plugins add Heapy/ktc-kotest --tag v0.1.1
 ```
 
 The installer registers `plugins/kotest` and pins the resolved commit in its lockfile.
@@ -23,7 +23,7 @@ apply:
 The template enables the `kotest` plugin and adds test-only Kotest engine/assertions,
 the JVM JUnit runner, and KSP discovery. It ships inside the installed module; no separate
 template download is needed. You do not need to repeat the dependencies or plugin activation.
-For immutable installation, use `--commit <full-SHA>` instead of `--branch main`.
+For immutable installation, use `--commit <full-SHA>` instead of `--tag v0.1.1`.
 
 Node.js **24+** must be on PATH. Install the matching Chromium runtime once:
 
@@ -67,17 +67,17 @@ Reports from a previous invocation are removed before a new failed or skipped ru
 
 ## Versions and boundaries
 
-- Kotlin Toolchain **0.14.1**, tested with Kotlin **2.4.20** and JDK **25**.
-- Kotest **6.2.6**, KSP **2.3.13**, Playwright **1.64.0**.
+- Kotlin Toolchain **0.15.0**, tested with Kotlin **2.5.0** and JDK **25**.
+- Kotest **6.2.6**, the toolchain’s default KSP version, Playwright **1.64.0**.
 - Test-runtime overrides for coroutines **1.11.0** and kotlinx-io **0.9.2**, verified with
   the Native/Wasm tests. The template keeps these and the Kotest processor/runtime aligned.
 - Kotlin's compiler version remains a consumer setting; the plugin does not override it.
-- KTC 0.14.1 has no JS test task. Its built-in Wasm browser runner attaches completion tracking
+- KTC 0.15.0 has no JS test task. Its built-in Wasm browser runner attaches completion tracking
   after importing the bundle; Kotest can start before that tracking is active. This adapter
   attaches listeners before dynamic import.
 - The adapter invokes main-project link tasks in isolated build directories. Task names,
-  artifact paths and the effective-settings output used for target discovery are pinned to
-  KTC 0.14.1 and must be revalidated when upgrading.
+  artifact paths and the effective-settings output used for target discovery were verified with
+  KTC 0.15.0 and must be revalidated when upgrading.
 - JVM/Native execution uses the standard KTC test command. Android variants and Wasm-WASI
   are not covered by this adapter. External npm imports require separate installation and
   resolution; the included example and the kotaml trial require none.
